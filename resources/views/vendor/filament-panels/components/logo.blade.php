@@ -1,0 +1,1 @@
+<img src="{{ asset('images/logosin200.svg') }}" alt="Estrella" class="h-16 w-21">

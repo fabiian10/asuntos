@@ -35,19 +35,20 @@ class OficioResource extends Resource
             ->schema([
                 Wizard::make([
                     Step::make('Información del Oficio')
-                    ->columns(2)
+                    ->columns(3)
                     ->icon('heroicon-o-document-text')
+                    ->completedIcon('heroicon-o-hand-thumb-up')
                     ->schema([
                         Forms\Components\TextInput::make('carpeta')
                             ->label('Carpeta'),
                         Forms\Components\DatePicker::make('fecha_oficio')
-                            ->label('Fecha del Oficio'),
+                            ->label('Fecha de Oficio o Queja'),
                         Forms\Components\TimePicker::make('hora_aproximada')
                             ->label('Hora Aproximada'),
                         Forms\Components\TextInput::make('area_informante')
                             ->label('Area del Informante'),
                         Forms\Components\TextInput::make('quejoso')
-                            ->label('Nombre de quien presenta la queja'),
+                            ->label('Quejoso'),
                         Forms\Components\TextInput::make('origen_queja')
                             ->label('Origen de la Queja'),
                         Forms\Components\Select::make('genero')
@@ -66,9 +67,9 @@ class OficioResource extends Resource
                         Forms\Components\TextInput::make('presuntos_infractores')
                             ->label('Presuntos Infractores'),
                         Forms\Components\TextInput::make('puesto_cargo')
-                            ->label('Puesto o Cargo'),
+                            ->label('Puesto/Cargo'),
                         Forms\Components\Select::make('genero_infractor')
-                            ->label('Genero Infractor')
+                            ->label('Genero del Infractor')
                             ->options([
                                 'Masculino' => 'Masculino',
                                 'Femenino' => 'Femenino',
@@ -78,25 +79,32 @@ class OficioResource extends Resource
                             ->numeric(),
                         Forms\Components\TextInput::make('hombres')
                             ->label('Hombres')
-                            ->numeric()
-                    ]),
-                    Step::make('Detalles del Oficio')
-                    ->columns(2)
-                    ->icon('heroicon-o-document-duplicate')
-                    ->schema([
+                            ->numeric(),
                         Forms\Components\TextInput::make('personal_c5i')
                             ->label('Personal C5I'),
                         Forms\Components\TextInput::make('corporacion')
                             ->label('Corporacion'),
+                    ]),
+                    Step::make('Detalles del Oficio')
+                    ->columns(3)
+                    ->icon('heroicon-o-document-duplicate')
+                    ->completedIcon('heroicon-o-hand-thumb-up')
+                    ->schema([
                         Forms\Components\TextInput::make('actuacion')
                             ->label('Actuacion'),
                         Forms\Components\DatePicker::make('fecha_ultima_actuacion')
-                            ->label('Fecha de la ultima actuacion'),
-                        Forms\Components\TextInput::make('dias_sin_actuacion')
-                            ->label('Dias sin Actuacion')
-                            ->numeric(),
+                            ->label('Fecha de ultima actuación'),
+                        // Forms\Components\TextInput::make('dias_sin_actuacion')
+                        //     ->label('Dias sin Actuacion')
+                        //     ->numeric(),
                         Forms\Components\DatePicker::make('fecha_acuerdo_inicio')
-                            ->label('Fecha de Acuerdo Inicio'),                        
+                            ->label('Fecha de Acuerdo de Inicio'),
+                        Forms\Components\Select::make('tiene_firma')
+                            ->label('Tiene Firma')
+                            ->options([
+                                '1' => 'Con Firma',
+                                '0' => 'Sin Firma',
+                            ]),               
                         Forms\Components\TextInput::make('estado_actual')
                             ->label('Estado Actual'),
                         Forms\Components\TextInput::make('subestatus1')
@@ -104,44 +112,63 @@ class OficioResource extends Resource
                         Forms\Components\TextInput::make('subestatus2')
                             ->label('Subestatus 2'),
                         Forms\Components\DatePicker::make('fecha_estado_actual')
-                            ->label('Fecha de Estado Actual'),
+                            ->label('Fecha del Estado Actual'),
+                        Forms\Components\Select::make('conducta_grave')
+                            ->label('Conducta Grave')
+                            ->options([
+                                '1' => 'Con Firma',
+                                '0' => 'Sin Firma',
+                            ]),
                         Forms\Components\DatePicker::make('fecha_inicio_instruccion')
-                            ->label('Fecha de Inicio de la Instruccion'),
+                            ->label('Fecha de Inicio de Instruccion'),
                         Forms\Components\TextInput::make('departamento_resguardo')
                             ->label('Departamento de Resguardo'),
                         Forms\Components\TextInput::make('donde_esta_carpeta')
                             ->label('Donde esta la carpeta'),
                         Forms\Components\DatePicker::make('fecha_chj')
-                            ->label('Fecha CHJ'),
+                            ->label('Fecha_CHJ'),
                         Forms\Components\TextInput::make('pad')
-                            ->label('Pad'),
+                            ->label('#Pad'),
+                        Forms\Components\Select::make('cerrada')
+                            ->label('Cerrada')
+                            ->options([
+                                '1' => 'Si',
+                                '0' => 'No',
+                            ]),     
                         Forms\Components\DatePicker::make('fecha_resolucion')
                             ->label('Fecha de Resolucion'),
                         Forms\Components\TextInput::make('resoluciones')
                             ->label('Resoluciones'),
                         Forms\Components\TextInput::make('recurso_inconformidad')
-                            ->label('Recurso Inconformidad'),
-                        Forms\Components\Toggle::make('cerrada')
-                            ->label('Cerrada'),
-                        Forms\Components\Toggle::make('tiene_firma')
-                            ->label('Tiene Firma'),
-                        Forms\Components\Toggle::make('conducta_grave')
-                            ->label('Conducta Grave'),
+                            ->label('Recurso de Inconformidad'),                                                                       
                     ]),
                     Step::make('Detalles de sesión')
-                    ->columns(2)
+                    ->columns(3)
                     ->icon('heroicon-o-calendar')
+                    ->completedIcon('heroicon-o-hand-thumb-up')
                     ->schema([
                         Forms\Components\DatePicker::make('fecha_sesion')
-                            ->label('Fecha de la Sesion'),
+                            ->label('Fecha Sesion'),
+                        Forms\Components\Toggle::make('audiencia_celebrada')
+                            ->label('Audiencia Celebrada')
+                            ->inline(false),
                         Forms\Components\DatePicker::make('fecha_audiencia')
-                            ->label('Fecha de la Audiencia'),
+                            ->label('Fecha de Audiencia'),
+                        Forms\Components\TextInput::make('asunto_prioridad')
+                            ->label('Asuntos de Prioridad'),
                         Forms\Components\TextInput::make('concepto_asunto_prioridad')
-                            ->label('Concepto de Asunto Prioridad'),
-                        Forms\Components\TextInput::make('resguardante')
-                            ->label('Resguardante'),
+                            ->label('Concepto de Asunto de Prioridad'),
+                        Forms\Components\Select::make('resguardante')
+                            ->label('Resguardante')
+                            ->options([
+                                'Opcion 1' => 'Opcion 1',
+                                'Opcion 2' => 'Opcion 2',
+                            ]),
                         Forms\Components\TextInput::make('recomendacion')
-                            ->label('Recomendacion'),
+                            ->label('#Recomendacion'),
+                        Forms\Components\Toggle::make('tiene_propuesta')
+                            ->label('Tiene Propuesta')
+                            ->inline(false),
                         Forms\Components\TextInput::make('cumplimiento')
                             ->label('Cumplimiento'),
                         Forms\Components\TextInput::make('vista_a')
@@ -149,13 +176,35 @@ class OficioResource extends Resource
                         Forms\Components\TextInput::make('oficio')
                             ->label('Oficio'),
                         Forms\Components\DatePicker::make('fecha_vista')
-                            ->label('Fecha de la Vista'),
+                            ->label('Fecha Vista'),
                         Forms\Components\TextInput::make('concepto_propuesta_vista')
-                            ->label('Concepto de Propuesta Vista'),
+                            ->label('Concepto Propuesta Vista'),
                         Forms\Components\TextInput::make('infractor_final')
                             ->label('Infractor Final'),
                         Forms\Components\TextInput::make('observaciones')
                             ->label('Observaciones'),
+                        Forms\Components\TextInput::make('presunta_falta')
+                            ->label('Presunta Falta'),
+                        Forms\Components\TextInput::make('ubicacion_hechos')
+                            ->label('Ubicacion de los Hechos'),
+                        Forms\Components\TextInput::make('municipio')
+                            ->label('Municipio'),
+                        Forms\Components\TextInput::make('clave_region')
+                            ->label('Clave Region'),
+                        Forms\Components\TextInput::make('sector')
+                            ->label('Sector'),
+                        Forms\Components\TextInput::make('tipo_falta')
+                            ->label('Tipo Falta'),
+                        Forms\Components\TextInput::make('criterios_uso_fuerza')
+                            ->label('Criterios Uso Fuerza'),
+                        Forms\Components\TextInput::make('resumen_hechos')
+                            ->label('Resumen Hechos'),                                                                     
+                    ]),
+                    Step::make('Detalles de la Falta')
+                    ->columns(3)
+                    ->icon('heroicon-o-folder')
+                    ->completedIcon('heroicon-o-hand-thumb-up')
+                    ->schema([
                         Forms\Components\TextInput::make('anio')
                             ->label('Año')
                             ->numeric(),
@@ -170,36 +219,9 @@ class OficioResource extends Resource
                             ->numeric(),
                         Forms\Components\TextInput::make('mes_r')
                             ->label('Mes R')
-                            ->numeric(),
-                        Forms\Components\Toggle::make('audiencia_celebrada')
-                            ->label('Audiencia Celebrada'),
-                        Forms\Components\Toggle::make('asunto_prioridad')
-                            ->label('Asunto Prioridad'),
-                        Forms\Components\Toggle::make('tiene_propuesta')
-                            ->label('Tiene Propuesta'),
-                    ]),
-                    Step::make('Detalles de la Falta')
-                    ->columns(2)
-                    ->icon('heroicon-o-folder')
-                    ->schema([
-                        Forms\Components\TextInput::make('presunta_falta')
-                            ->label('Presunta Falta'),
-                        Forms\Components\TextInput::make('ubicacion_hechos')
-                            ->label('Ubicacion de los Hechos'),
-                        Forms\Components\TextInput::make('municipio')
-                            ->label('Municipio'),
-                        Forms\Components\TextInput::make('clave_region')
-                            ->label('Clave Region'),
+                            ->numeric(),                                                                          
                         Forms\Components\TextInput::make('region')
-                            ->label('Region'),
-                        Forms\Components\TextInput::make('sector')
-                            ->label('Sector'),
-                        Forms\Components\TextInput::make('tipo_falta')
-                            ->label('Tipo Falta'),
-                        Forms\Components\TextInput::make('criterios_uso_fuerza')
-                            ->label('Criterios Uso Fuerza'),
-                        Forms\Components\TextInput::make('resumen_hechos')
-                            ->label('Resumen Hechos'),
+                            ->label('Region'),                        
                         Forms\Components\TextInput::make('anio_s')
                             ->label('Año S')
                             ->numeric(),
@@ -221,9 +243,11 @@ class OficioResource extends Resource
                             ->label('Duracion Comision Mes')
                             ->numeric(),
                         Forms\Components\Toggle::make('modificar')
-                            ->label('Modificar'),
+                            ->label('Modificar')
+                            ->inline(false),
                         Forms\Components\Toggle::make('eliminar')
-                            ->label('Eliminar'),
+                            ->label('Eliminar')
+                            ->inline(false),
                     ]),
                 ])
                 ->columnSpanFull()
@@ -292,12 +316,13 @@ class OficioResource extends Resource
                 //
             ])
             ->actions([
-                Tables\Actions\EditAction::make(),
+                //Tables\Actions\EditAction::make(),
+                //Tables\Actions\DeleteAction::make(),
             ])
             ->bulkActions([
-                Tables\Actions\BulkActionGroup::make([
-                    Tables\Actions\DeleteBulkAction::make(),
-                ]),
+                    // Tables\Actions\BulkActionGroup::make([
+                    //     Tables\Actions\DeleteBulkAction::make(),
+                    // ]),
             ]);
     }
 

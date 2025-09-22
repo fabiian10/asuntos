@@ -7,9 +7,10 @@ use App\Models\Juicio;
 use App\Models\Fecha;
 use App\Models\Bitacora;
 use App\Models\Documento;
+use App\Models\Oficio;
 use App\Observers\JuicioObserver;
+use App\Observers\OficioObserver;
 use App\Observers\FechaObserver;
-use App\Observers\DocumentoObserver;
 use App\Policies\UserPolicy;
 use App\Policies\JuicioPolicy;
 use App\Policies\FechaPolicy;
@@ -40,7 +41,7 @@ class AppServiceProvider extends ServiceProvider
             'panels::topbar.start',
             fn (): string => Blade::render('
                 <div class="ml-4">
-                    <img src="{{ asset("images/asuntos2.png") }}" alt="Logo" class="h-8">
+                    <img src="{{ asset("images/AsuntosInternos.png") }}" alt="Logo" class="h-8">
                 </div>
                 <div class="flex items-center space-x-4">
                     <a href="#" class="text-amber-950 hover:text-primary-600 font-bold">
@@ -79,7 +80,7 @@ class AppServiceProvider extends ServiceProvider
                             top: 50%;
                             left: 50%;
                             transform: translate(-50%, -50%);
-                            background-image: url("/images/asuntos2.png");
+                            background-image: url("/images/AsuntosInternos.png");
                             background-repeat: no-repeat;
                             background-position: center;
                             background-size: 550px 600px;
@@ -116,6 +117,7 @@ class AppServiceProvider extends ServiceProvider
 
         Juicio::observe(JuicioObserver::class);
         Fecha::observe(FechaObserver::class);        
+        Oficio::observe(OficioObserver::class);        
         
         Model::unguard();        
     }

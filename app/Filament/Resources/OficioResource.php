@@ -54,8 +54,8 @@ class OficioResource extends Resource
                         Forms\Components\Select::make('genero')
                             ->label('Genero')
                             ->options([
-                                'Masculino' => 'Masculino',
-                                'Femenino' => 'Femenino',
+                                'MASCULINO' => 'MASCULINO',
+                                'FEMENINO' => 'FEMENINO',
                             ]),
                         Forms\Components\TextInput::make('edad')
                             ->label('Edad')
@@ -71,8 +71,8 @@ class OficioResource extends Resource
                         Forms\Components\Select::make('genero_infractor')
                             ->label('Genero del Infractor')
                             ->options([
-                                'Masculino' => 'Masculino',
-                                'Femenino' => 'Femenino',
+                                'MASCULINO' => 'MASCULINO',
+                                'FEMENINO' => 'FEMENINO',
                             ]),
                         Forms\Components\TextInput::make('mujeres')
                             ->label('Mujeres')
@@ -102,8 +102,8 @@ class OficioResource extends Resource
                         Forms\Components\Select::make('tiene_firma')
                             ->label('Tiene Firma')
                             ->options([
-                                '1' => 'Con Firma',
-                                '0' => 'Sin Firma',
+                                '1' => 'CON FIRMA',
+                                '0' => 'SIN FIRMA',
                             ]),               
                         Forms\Components\TextInput::make('estado_actual')
                             ->label('Estado Actual'),
@@ -116,8 +116,8 @@ class OficioResource extends Resource
                         Forms\Components\Select::make('conducta_grave')
                             ->label('Conducta Grave')
                             ->options([
-                                '1' => 'Con Firma',
-                                '0' => 'Sin Firma',
+                                '1' => 'CON FIRMA',
+                                '0' => 'SIN FIRMA',
                             ]),
                         Forms\Components\DatePicker::make('fecha_inicio_instruccion')
                             ->label('Fecha de Inicio de Instruccion'),
@@ -132,8 +132,8 @@ class OficioResource extends Resource
                         Forms\Components\Select::make('cerrada')
                             ->label('Cerrada')
                             ->options([
-                                '1' => 'Si',
-                                '0' => 'No',
+                                '1' => 'SI',
+                                '0' => 'NO',
                             ]),     
                         Forms\Components\DatePicker::make('fecha_resolucion')
                             ->label('Fecha de Resolucion'),
@@ -161,8 +161,8 @@ class OficioResource extends Resource
                         Forms\Components\Select::make('resguardante')
                             ->label('Resguardante')
                             ->options([
-                                'Opcion 1' => 'Opcion 1',
-                                'Opcion 2' => 'Opcion 2',
+                                'OPCION 1' => 'OPCION 1',
+                                'OPCION 2' => 'OPCION 2',
                             ]),
                         Forms\Components\TextInput::make('recomendacion')
                             ->label('#Recomendacion'),
@@ -187,8 +187,123 @@ class OficioResource extends Resource
                             ->label('Presunta Falta'),
                         Forms\Components\TextInput::make('ubicacion_hechos')
                             ->label('Ubicacion de los Hechos'),
-                        Forms\Components\TextInput::make('municipio')
-                            ->label('Municipio'),
+                        Forms\Components\Select::make('municipio')
+                            ->label('Municipio')
+                            ->options([
+                                'ACUITZIO' => 'ACUITZIO',
+                                'AGUILILLA' => 'AGUILILLA',
+                                'ALVARO OBREGON' => 'ALVARO OBREGON',
+                                'ANGAMACUTIRO' => 'ANGAMACUTIRO',
+                                'ANGANGUEO' => 'ANGANGUEO',
+                                'APATZINGAN' => 'APATZINGAN',
+                                'APORO' => 'APORO',
+                                'AQUILA' => 'AQUILA',
+                                'ARIO' => 'ARIO',
+                                'ARTEAGA' => 'ARTEAGA',
+                                'BRISEÑAS' => 'BRISEÑAS',
+                                'BUENAVISTA' => 'BUENAVISTA',
+                                'CARACUARO' => 'CARACUARO',
+                                'COAHUAYANA' => 'COAHUAYANA',
+                                'COALCOMAN DE VAZQUEZ PALLARES' => 'COALCOMAN DE VAZQUEZ PALLARES',
+                                'COENEO' => 'COENEO',
+                                'CONTEPEC' => 'CONTEPEC',
+                                'COPANDARO' => 'COPANDARO',
+                                'COTIJA' => 'COTIJA',
+                                'CUITZEO' => 'CUITZEO',
+                                'CHARAPAN' => 'CHARAPAN',
+                                'CHARO' => 'CHARO',
+                                'CHAVINDA' => 'CHAVINDA',
+                                'CHERAN' => 'CHERAN',
+                                'CHILCHOTA' => 'CHILCHOTA',
+                                'CHINICUILA' => 'CHINICUILA',
+                                'CHUCANDIRO' => 'CHUCANDIRO',
+                                'CHURINTZIO' => 'CHURINTZIO',
+                                'CHURUMUCO' => 'CHURUMUCO',
+                                'ECUANDUREO' => 'ECUANDUREO',
+                                'EPITACIO HUERTA' => 'EPITACIO HUERTA',
+                                'ERONGARICUARO' => 'ERONGARICUARO',
+                                'GABRIEL ZAMORA' => 'GABRIEL ZAMORA',
+                                'HIDALGO' => 'HIDALGO',
+                                'LA HUACANA' => 'LA HUACANA',
+                                'HUANDACAREO' => 'HUANDACAREO',
+                                'HUANIQUEO' => 'HUANIQUEO',
+                                'HUETAMO' => 'HUETAMO',
+                                'HUIRAMBA' => 'HUIRAMBA',
+                                'INDAPARAPEO' => 'INDAPARAPEO',
+                                'IRIMBO' => 'IRIMBO',
+                                'IXTLAN' => 'IXTLAN',
+                                'JACONA' => 'JACONA',
+                                'JIMENEZ' => 'JIMENEZ',
+                                'JIQUILPAN' => 'JIQUILPAN',
+                                'JUAREZ' => 'JUAREZ',
+                                'JUNGAPEO' => 'JUNGAPEO',
+                                'LAGUNILLAS' => 'LAGUNILLAS',
+                                'MADERO' => 'MADERO',
+                                'MARAVATIO' => 'MARAVATIO',
+                                'MARCOS CASTELLANOS' => 'MARCOS CASTELLANOS',
+                                'LAZARO CARDENAS' => 'LAZARO CARDENAS',
+                                'MORELIA' => 'MORELIA',
+                                'MORELOS' => 'MORELOS',
+                                'MUGICA' => 'MUGICA',
+                                'NAHUATZEN' => 'NAHUATZEN',
+                                'NOCUPETARO' => 'NOCUPETARO',
+                                'NUEVO PARANGARICUTIRO' => 'NUEVO PARANGARICUTIRO',
+                                'NUEVO URECHO' => 'NUEVO URECHO',
+                                'NUMARAN' => 'NUMARAN',
+                                'OCAMPO' => 'OCAMPO',
+                                'PAJACUARAN' => 'PAJACUARAN',
+                                'PANINDICUARO' => 'PANINDICUARO',
+                                'PARACUARO' => 'PARACUARO',
+                                'PARACHO' => 'PARACHO',
+                                'PATZCUARO' => 'PATZCUARO',
+                                'PENJAMILLO' => 'PENJAMILLO',
+                                'PERIBAN' => 'PERIBAN',
+                                'LA PIEDAD' => 'LA PIEDAD',
+                                'PUREPERO' => 'PUREPERO',
+                                'PURUANDIRO' => 'PURUANDIRO',
+                                'QUERENDARO' => 'QUERENDARO',
+                                'QUIROGA' => 'QUIROGA',
+                                'COJUMATLAN DE REGULES' => 'COJUMATLAN DE REGULES',
+                                'LOS REYES' => 'LOS REYES',
+                                'SAHUAYO' => 'SAHUAYO',
+                                'SAN LUCAS' => 'SAN LUCAS',
+                                'SANTA ANA MAYA' => 'SANTA ANA MAYA',
+                                'SALVADOR ESCALANTE' => 'SALVADOR ESCALANTE',
+                                'SENGUIO' => 'SENGUIO',
+                                'SUSUPUATO' => 'SUSUPUATO',
+                                'TACAMBARO' => 'TACAMBARO',
+                                'TANCITARO' => 'TANCITARO',
+                                'TANGAMANDAPIO' => 'TANGAMANDAPIO',
+                                'TANGANCICUARO' => 'TANGANCICUARO',
+                                'TANHUATO' => 'TANHUATO',
+                                'TARETAN' => 'TARETAN',
+                                'TARIMBARO' => 'TARIMBARO',
+                                'TEPALCATEPEC' => 'TEPALCATEPEC',
+                                'TINGAMBATO' => 'TINGAMBATO',
+                                'TINGUINDIN' => 'TINGUINDIN',
+                                'TIQUICHEO DE NICOLAS ROMERO' => 'TIQUICHEO DE NICOLAS ROMERO',
+                                'TLALPUJAHUA' => 'TLALPUJAHUA',
+                                'TLAZAZALCA' => 'TLAZAZALCA',
+                                'TOCUMBO' => 'TOCUMBO',
+                                'TUMBISCATIO' => 'TUMBISCATIO',
+                                'TURICATO' => 'TURICATO',
+                                'TUXPAN' => 'TUXPAN',
+                                'TUZANTLA' => 'TUZANTLA',
+                                'TZINTZUNTZAN' => 'TZINTZUNTZAN',
+                                'TZITZIO' => 'TZITZIO',
+                                'URUAPAN' => 'URUAPAN',
+                                'VENUSTIANO CARRANZA' => 'VENUSTIANO CARRANZA',
+                                'VILLAMAR' => 'VILLAMAR',
+                                'VISTA HERMOSA' => 'VISTA HERMOSA',
+                                'YURECUARO' => 'YURECUARO',
+                                'ZACAPU' => 'ZACAPU',
+                                'ZAMORA' => 'ZAMORA',
+                                'ZINAPARO' => 'ZINAPARO',
+                                'ZINAPECUARO' => 'ZINAPECUARO',
+                                'ZIRACUARETIRO' => 'ZIRACUARETIRO',
+                                'ZITACUARO' => 'ZITACUARO',
+                                'JOSE SIXTO VERDUZCO' => 'JOSE SIXTO VERDUZCO',
+                            ]),
                         Forms\Components\TextInput::make('clave_region')
                             ->label('Clave Region'),
                         Forms\Components\TextInput::make('sector')
